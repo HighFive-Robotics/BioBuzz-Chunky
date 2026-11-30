@@ -12,7 +12,7 @@ import org.firstinspires.ftc.teamcode.Core.Util.Hardware.HighServo;
 
 public class Blocker extends HighModule {
 
-    private final HighServo blocker;
+    private final HighServo blockerleft, blockerright;
     private States state = States.None;
     private double target;
 
@@ -23,7 +23,8 @@ public class Blocker extends HighModule {
     }
 
     public Blocker(HardwareMap hardwareMap, double initPosition, boolean isAuto) {
-        blocker = new HighServo(hardwareMap.get(Servo.class, blockerServoName), HighServo.RunMode.Standard, initPosition, isAuto);
+        blockerleft = new HighServo(hardwareMap.get(Servo.class, blockerServoName), HighServo.RunMode.Standard, initPosition, isAuto);
+        blockerright = new HighServo(hardwareMap.get(Servo.class, blockerServoName), HighServo.RunMode.Standard, initPosition, isAuto);
         target = initPosition;
     }
 
@@ -54,18 +55,20 @@ public class Blocker extends HighModule {
     @Override
     public void setTarget(double target) {
         this.target = target;
-        blocker.setPosition(target);
+        blockerleft.setPosition(target);
+        blockerright.setPosition(target);
     }
 
     @Override
     public void setTarget(double target, double time) {
         this.target = target;
-        blocker.setPosition(target, time);
+        blockerleft.setPosition(target, time);
+        blockerright.setPosition(target,time);
     }
 
     @Override
     public boolean atTarget() {
-        return blocker.atTarget();
+        return blockerleft.atTarget() && blockerright.atTarget();
     }
 
     @Override
@@ -78,15 +81,21 @@ public class Blocker extends HighModule {
     }
 
     public void start() {
-        blocker.start();
+        blockerleft.start();
+        blockerright.start();
     }
 
-    public HighServo getServo() {
-        return blocker;
+    public HighServo getServoleft() {
+        return blockerleft;
+    }
+
+    public HighServo getBlockerright() {
+        return blockerright;
     }
 
     @Override
     public void update() {
-        blocker.update();
+        blockerleft.update();
+        blockerright.update();
     }
 }

@@ -4,7 +4,6 @@ import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Core.Modules.DriveModule.Follower.SpeediDrive;
-import org.firstinspires.ftc.teamcode.Core.Modules.Intake.ArmFlower;
 import org.firstinspires.ftc.teamcode.Core.Modules.Intake.Blocker;
 import org.firstinspires.ftc.teamcode.Core.Modules.Intake.Intake;
 import org.firstinspires.ftc.teamcode.Core.Modules.Intake.Pto;

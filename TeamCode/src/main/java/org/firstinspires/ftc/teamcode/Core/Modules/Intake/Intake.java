@@ -27,8 +27,7 @@ public class Intake implements Module {
 
     public ElapsedTime timer = new ElapsedTime();
     public Pto pto;
-    public Blocker blocker;
-    public ArmFlower armFlower;
+    public Blocker blockerleft, blockerright;
     public HighMotor intakeMotor;
     public DigitalChannel breakBeamDown, breakBeamUp;
     private Powers Power = Powers.Wait;
@@ -57,8 +56,8 @@ public class Intake implements Module {
         intakeMotor = new HighMotor(hwMap.get(DcMotorEx.class, Constants.DeviceNames.intakeMotorName), 1);
 
         pto = new Pto(hwMap, uncoupledPose, isAuto);
-        blocker = new Blocker(hwMap, closedPose, isAuto);
-        armFlower = new ArmFlower(hwMap, waitPose, isAuto);
+        blockerleft = new Blocker(hwMap, closedPose, isAuto);
+        blockerright = new Blocker(hwMap, closedPose, isAuto);
 
         breakBeamUp = hwMap.get(DigitalChannel.class, breakBeamNameUp);
         breakBeamUp.setMode(DigitalChannel.Mode.INPUT);
@@ -68,8 +67,8 @@ public class Intake implements Module {
 
     public void start(){
         pto.start();
-        blocker.start();
-        armFlower.start();
+        blockerleft.start();
+        blockerright.start();
     }
 
     public void setStates(States state) {
@@ -77,22 +76,26 @@ public class Intake implements Module {
         switch(state){
             case Collect:
                 pto.setState(Pto.States.Uncoupled);
-                blocker.setState(Blocker.States.Closed);
+                blockerleft.setState(Blocker.States.Closed);
+                blockerright.setState(Blocker.States.Closed);
                 setPower(collectPower);
                 break;
             case Transfer:
                 setPower(collectPower);
-                blocker.setState(Blocker.States.Open, 300);
+                blockerleft.setState(Blocker.States.Open, 300);
+                blockerright.setState(Blocker.States.Open, 300);
                 shouldStartTransfer = true;
                 break;
             case Wait:
                 pto.setState(Pto.States.Uncoupled);
-                blocker.setState(Blocker.States.Closed);
+                blockerleft.setState(Blocker.States.Closed);
+                blockerright.setState(Blocker.States.Closed);
                 setPower(waitPower);
                 break;
             case Reverse:
                 pto.setState(Pto.States.Uncoupled);
-                blocker.setState(Blocker.States.Closed);
+                blockerleft.setState(Blocker.States.Closed);
+                blockerright.setState(Blocker.States.Closed);
                 setPower(reversePower);
                 break;
         }
@@ -206,7 +209,7 @@ public class Intake implements Module {
 
         transferReady = false;
         if(state == States.Transfer){
-            if(blocker.atTarget() && shouldStartTransfer){
+            if(blockerleft.atTarget() && blockerright.atTarget() && shouldStartTransfer){
                 pto.setState(Pto.States.Coupled);
                 shouldStartTransfer = false;
                 transferReady = true;
@@ -216,7 +219,7 @@ public class Intake implements Module {
         updateSensors();
         intakeMotor.update();
         pto.update();
-        blocker.update();
-        armFlower.update();
+        blockerleft.update();
+        blockerright.update();
     }
 }

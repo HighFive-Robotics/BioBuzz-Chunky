@@ -36,13 +36,13 @@ public class Flywheel implements Module {
     private double targetRpm = 0, rpm = 0;
 
     public Flywheel(HardwareMap hardwareMap) {
-        DcMotorEx lowMotor = hardwareMap.get(DcMotorEx.class, Constants.DeviceNames.flywheelMotorName);
-        lowMotor.setDirection(motorReversed ? DcMotorSimple.Direction.REVERSE : DcMotorSimple.Direction.FORWARD);
-        lowMotor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        lowMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        lowMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-        motor = new HighMotor(lowMotor);
-        encoder = new HighEncoder(lowMotor);
+        DcMotorEx sm = hardwareMap.get(DcMotorEx.class, Constants.DeviceNames.flywheelMotorName);
+        sm.setDirection(motorReversed ? DcMotorSimple.Direction.REVERSE : DcMotorSimple.Direction.FORWARD);
+        sm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        sm.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        sm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        motor = new HighMotor(sm);
+        encoder = new HighEncoder(sm);
     }
 
     public static double rpmForDistance(double distance) {
