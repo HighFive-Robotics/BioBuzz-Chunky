@@ -54,6 +54,7 @@ public class Constants {
         public static String armLeftServoName = "FAL";
         public static String armRightServoName = "FAR";
         public static String intakeMotorName = "IM";
+        public static String transferMotorName = "TM";
         public static String breakBeamNameUp = "BU";
         public static String breakBeamNameDown = "BD";
         public static String hoodServoName = "H";
@@ -348,21 +349,18 @@ public class Constants {
 
     public static class IntakeConstants {
 
-        public static double safetyPercentage = 75; // %
-        public static double sensorTime = 300; //in ms
-
-        @Config
-        public static class ArmIntake {
-            public static double collectPose = 0.87;
-            public static double waitPose = 0.2;
-        }
 
         @Config
         public static class IntakePowers {
-            public static double collectPower = 1;
-            public static double antiControlPower = 0.7;
-            public static double reversePower = -1;
-            public static double waitPower = 0;
+            public static double collectIntakePower = 0.75;
+            public static double reverseIntakePower = -1;
+            public static double waitIntakePower = 0;
+        }
+        public static class TransferPowers {
+            public static double collectTransferPower = 0.5;
+            public static double reverseTransferPower = - 0.8;
+            public static double waitTransferPower = 0;
+
         }
 
         @Config
@@ -371,11 +369,6 @@ public class Constants {
             public static double uncoupledPose = 0;
         }
 
-        @Config
-        public static class BlockerPositions {
-            public static double openPose = 0.1;
-            public static double closedPose = 0.35;
-        }
     }
 
     public static class OuttakeConstants{
@@ -414,6 +407,12 @@ public class Constants {
             public static double[] curveDistanceM = {0.750, 1.000, 1.500, 2.000, 2.500, 3.000, 3.500};
             public static double[] curveRpm = {2307.0, 2367.0, 2516.0, 2695.0, 2875.0, 3050.0, 3239.0};
             public static double[] curveSlope = {220.666667, 262.726531, 325.256098, 358.997214, 354.929577, 363.461538, 392.000000};
+        }
+        public static class BlockerConstants {
+            public static double closedPoseLeft = 1;
+            public static double closedPoseRight = 0.5;
+            public static double openPoseLeft = 0.5;
+            public static double openPoseRight = 0.8;
         }
     }
 }

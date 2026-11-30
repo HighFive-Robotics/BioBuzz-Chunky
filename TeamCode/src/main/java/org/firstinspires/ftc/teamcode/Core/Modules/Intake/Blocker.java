@@ -1,20 +1,23 @@
 package org.firstinspires.ftc.teamcode.Core.Modules.Intake;
 
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.DeviceNames.blockerServoName;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.BlockerPositions.closedPose;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.BlockerPositions.openPose;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.BlockerConstants.closedPoseLeft;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.BlockerConstants.closedPoseRight;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.BlockerConstants.openPoseLeft;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.BlockerConstants.openPoseRight;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.Core.Modules.HighModule;
+import org.firstinspires.ftc.teamcode.Core.Modules.Module;
 import org.firstinspires.ftc.teamcode.Core.Util.Hardware.HighServo;
 
-public class Blocker extends HighModule {
+public class Blocker implements Module {
 
     private final HighServo blockerleft, blockerright;
     private States state = States.None;
-    private double target;
+    private double targetleft, targetright;
 
     public enum States{
         Open,
@@ -22,20 +25,23 @@ public class Blocker extends HighModule {
         None
     }
 
-    public Blocker(HardwareMap hardwareMap, double initPosition, boolean isAuto) {
-        blockerleft = new HighServo(hardwareMap.get(Servo.class, blockerServoName), HighServo.RunMode.Standard, initPosition, isAuto);
-        blockerright = new HighServo(hardwareMap.get(Servo.class, blockerServoName), HighServo.RunMode.Standard, initPosition, isAuto);
-        target = initPosition;
+    public Blocker(HardwareMap hardwareMap, double initPositionleft, double initPositionright, boolean isAuto) {
+        blockerleft = new HighServo(hardwareMap.get(Servo.class, blockerServoName), HighServo.RunMode.MotionProfiler, initPositionleft, isAuto);
+        blockerright = new HighServo(hardwareMap.get(Servo.class, blockerServoName), HighServo.RunMode.MotionProfiler, initPositionright, isAuto);
+        blockerleft.setMotionProfilerCoefficients(1.5, 4,4);
+        blockerright.setMotionProfilerCoefficients(1.5, 4, 4);
+        targetleft = initPositionleft;
+        targetright = initPositionright;
     }
 
     public void setState(States state){
         this.state = state;
         switch(state){
             case Open:
-                setTarget(openPose);
+                setTarget(openPoseLeft, openPoseRight);
                 break;
             case Closed:
-                setTarget(closedPose);
+                setTarget(closedPoseLeft, closedPoseRight);
                 break;
         }
     }
@@ -44,36 +50,38 @@ public class Blocker extends HighModule {
         this.state = state;
         switch(state){
             case Open:
-                setTarget(openPose, time);
+                setTarget(openPoseLeft, openPoseRight, time);
                 break;
             case Closed:
-                setTarget(closedPose, time);
+                setTarget(closedPoseLeft, openPoseRight, time);
                 break;
         }
     }
 
-    @Override
-    public void setTarget(double target) {
-        this.target = target;
-        blockerleft.setPosition(target);
-        blockerright.setPosition(target);
+
+    public void setTarget(double targetLeft, double targetRight) {
+        this.targetleft = targetLeft;
+        this.targetright = targetRight;
+        blockerleft.setPosition(targetLeft);
+        blockerright.setPosition(targetRight);
     }
 
-    @Override
-    public void setTarget(double target, double time) {
-        this.target = target;
-        blockerleft.setPosition(target, time);
-        blockerright.setPosition(target,time);
+    public void setTarget(double targetLeft, double targetrRight, double time) {
+        this.targetleft = targetleft;
+        this.targetright = targetright;
+        blockerleft.setPosition(targetLeft, time);
+        blockerright.setPosition(targetrRight,time);
     }
 
-    @Override
     public boolean atTarget() {
         return blockerleft.atTarget() && blockerright.atTarget();
     }
 
-    @Override
-    public double getTarget() {
-        return target;
+    public double getTargetLeft() {
+        return targetleft;
+    }
+    public double getTargetright(){
+        return targetright;
     }
 
     public States getState() {

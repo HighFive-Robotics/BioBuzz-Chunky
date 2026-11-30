@@ -1,225 +1,102 @@
 package org.firstinspires.ftc.teamcode.Core.Modules.Intake;
 
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.DeviceNames.breakBeamNameDown;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.DeviceNames.breakBeamNameUp;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.ArmIntake.waitPose;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.BlockerPositions.closedPose;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.antiControlPower;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.collectPower;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.reversePower;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.waitPower;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.PTOPositions.uncoupledPose;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.safetyPercentage;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.sensorTime;
+
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.collectIntakePower;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.reverseIntakePower;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.waitIntakePower;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.TransferPowers.collectTransferPower;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.TransferPowers.reverseTransferPower;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.TransferPowers.waitTransferPower;
 
 import com.qualcomm.robotcore.hardware.DcMotorEx;
-import com.qualcomm.robotcore.hardware.DigitalChannel;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Core.Modules.Module;
 import org.firstinspires.ftc.teamcode.Core.Util.Hardware.HighMotor;
-import org.firstinspires.ftc.teamcode.Core.Util.Hardware.HighServo;
+
 import org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants;
 
 public class Intake implements Module {
 
     public ElapsedTime timer = new ElapsedTime();
-    public Pto pto;
-    public Blocker blockerleft, blockerright;
-    public HighMotor intakeMotor;
-    public DigitalChannel breakBeamDown, breakBeamUp;
-    private Powers Power = Powers.Wait;
-    private States state = States.Wait;
-    private double power = 0;
-    private int reads = 0, positivesUp = 0, positivesDown = 0;
-    private double positivePercentageUp = 0, positivePercentageDown = 0;
-    private boolean PollenUp = false, PollenDown = false, isFull = false;
-    private boolean transferReady = false, shouldStartTransfer = false;
-
-    public enum Powers{
-        Collect,
-        AntiControl,
-        Wait,
-        Reverse,
-    }
-
+    public HighMotor im, tm;
+    private double powerIntake = 0, powerTransfer = 0;
+    private States state;
     public enum States{
-        Collect,
-        Transfer,
-        Wait,
-        Reverse,
+        Open,
+        Closed,
+        Reversed,
     }
 
-    public Intake(HardwareMap hwMap, boolean isAuto){
-        intakeMotor = new HighMotor(hwMap.get(DcMotorEx.class, Constants.DeviceNames.intakeMotorName), 1);
-
-        pto = new Pto(hwMap, uncoupledPose, isAuto);
-        blockerleft = new Blocker(hwMap, closedPose, isAuto);
-        blockerright = new Blocker(hwMap, closedPose, isAuto);
-
-        breakBeamUp = hwMap.get(DigitalChannel.class, breakBeamNameUp);
-        breakBeamUp.setMode(DigitalChannel.Mode.INPUT);
-        breakBeamDown = hwMap.get(DigitalChannel.class, breakBeamNameDown);
-        breakBeamDown.setMode(DigitalChannel.Mode.INPUT);
+    public Intake(HardwareMap hwMap, boolean isAuto) {
+        im = new HighMotor(hwMap.get(DcMotorEx.class, Constants.DeviceNames.intakeMotorName), 1);
+        tm = new HighMotor(hwMap.get(DcMotorEx.class, Constants.DeviceNames.transferMotorName),1);
+        tm.motor.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
-    public void start(){
-        pto.start();
-        blockerleft.start();
-        blockerright.start();
-    }
-
-    public void setStates(States state) {
+    public void SetStates(States state){
         this.state = state;
-        switch(state){
-            case Collect:
-                pto.setState(Pto.States.Uncoupled);
-                blockerleft.setState(Blocker.States.Closed);
-                blockerright.setState(Blocker.States.Closed);
-                setPower(collectPower);
+        switch (state){
+            case Open:
+                setPowerIntake(collectIntakePower);
+                setPowerTransfer(collectTransferPower);
                 break;
-            case Transfer:
-                setPower(collectPower);
-                blockerleft.setState(Blocker.States.Open, 300);
-                blockerright.setState(Blocker.States.Open, 300);
-                shouldStartTransfer = true;
+            case Reversed:
+                setPowerIntake(reverseIntakePower);
+                setPowerTransfer(reverseTransferPower);
                 break;
-            case Wait:
-                pto.setState(Pto.States.Uncoupled);
-                blockerleft.setState(Blocker.States.Closed);
-                blockerright.setState(Blocker.States.Closed);
-                setPower(waitPower);
-                break;
-            case Reverse:
-                pto.setState(Pto.States.Uncoupled);
-                blockerleft.setState(Blocker.States.Closed);
-                blockerright.setState(Blocker.States.Closed);
-                setPower(reversePower);
+            case Closed:
+                setPowerIntake(waitIntakePower);
+                setPowerTransfer(waitTransferPower);
                 break;
         }
     }
-
-    public States getState(){
-        return state;
-    }
-
-    public void setPower(Powers power) {
-        this.Power = power;
-        switch(Power){
-                case Collect:
-                    setPower(collectPower);
-                    break;
-                case AntiControl:
-                    setPower(antiControlPower);
-                    break;
-                case Wait:
-                    setPower(waitPower);
-                    break;
-                case Reverse:
-                    setPower(reversePower);
-                    break;
+    public void Setstates(States state, double time){
+        this.state = state;
+        switch (state){
+            case Open:
+                setPowerIntake(collectIntakePower, time);
+                setPowerTransfer(collectTransferPower, time);
+                break;
+            case Reversed:
+                setPowerIntake(reverseIntakePower, time);
+                setPowerTransfer(reverseTransferPower, time);
+            case Closed:
+                setPowerIntake(waitIntakePower, time);
+                setPowerTransfer(waitTransferPower, time);
         }
     }
-
-    public void setPower(Powers power, double time) {
-        this.Power = power;
-        switch(Power){
-            case Collect:
-                setPower(collectPower, time);
-                break;
-            case AntiControl:
-                setPower(antiControlPower, time);
-                break;
-            case Wait:
-                setPower(waitPower, time);
-                break;
-            case Reverse:
-                setPower(reversePower, time);
-                break;
-        }
+    public void setPowerIntake(double power) {
+        this.powerIntake = power;
+        im.setPower(power);
+    }
+    public void setPowerTransfer(double power){
+        this.powerTransfer = power;
+        tm.setPower(power);
     }
 
-    public void setPower(double power) {
-        this.power = power;
-        intakeMotor.setPower(power);
+    public void setPowerIntake(double power, double time) {
+        this.powerIntake = power;
+        im.setPower(power, time);
+    }
+    public void setPowerTransfer(double power, double time){
+        this.powerTransfer = power;
+        tm.setPower(power, time);
     }
 
-    public void setPower(double power, double time) {
-        this.power = power;
-        intakeMotor.setPower(power, time);
+    public double getPowerIntake() {
+        return powerIntake;
+    }
+    public double getPowerTransfer(){
+        return powerTransfer;
     }
 
-    public double getPower(){
-        return power;
-    }
-
-    public void updateSensors(){
-        if(sensorTime >= timer.milliseconds()){
-            reads++;
-            if(breakBeamUp.getState()){
-                positivesUp++;
-            }
-            if(breakBeamDown.getState()){
-                positivesDown++;
-            }
-        } else {
-            timer.reset();
-            positivePercentageUp = (double) positivesUp / reads * 100;
-            positivesUp = 0;
-            PollenUp = positivePercentageUp >= safetyPercentage;
-
-            positivePercentageDown = (double) positivesDown / reads * 100;
-            reads = 0;
-            positivesDown = 0;
-            PollenDown = positivePercentageDown >= safetyPercentage;
-            isFull = PollenUp && PollenDown;
-        }
-    }
-
-    public void telemetry(Telemetry telemetry){
-        telemetry.addData("BreakBeam Up: ", breakBeamUp.getState());
-        telemetry.addData("BreakBeam Down: ", breakBeamDown.getState());
-        telemetry.addData("Percentage Up: ", positivePercentageUp);
-        telemetry.addData("Percentage Down: ", positivePercentageDown);
-        telemetry.addData("Positive Up: ", PollenUp);
-        telemetry.addData("Positive Down: ", PollenDown);
-        telemetry.addData("Is Full: ", isFull);
-    }
-
-    public boolean isFull(){
-        return isFull;
-    }
-
-    public boolean isTransferReady(){
-        return transferReady;
-    }
 
     @Override
     public void update() {
-
-        if(state == States.Collect){
-            if(isFull){
-                setPower(antiControlPower);
-            } else {
-                setPower(Powers.Collect);
-            }
-        }
-
-        transferReady = false;
-        if(state == States.Transfer){
-            if(blockerleft.atTarget() && blockerright.atTarget() && shouldStartTransfer){
-                pto.setState(Pto.States.Coupled);
-                shouldStartTransfer = false;
-                transferReady = true;
-            }
-        }
-
-        updateSensors();
-        intakeMotor.update();
-        pto.update();
-        blockerleft.update();
-        blockerright.update();
+        im.update();
+        tm.update();
     }
 }
