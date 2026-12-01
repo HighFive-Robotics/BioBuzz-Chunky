@@ -354,12 +354,12 @@ public class Constants {
         @Config
         public static class IntakePowers {
             public static double collectIntakePower = 0.75;
-            public static double reverseIntakePower = -1;
+            public static double fullReverseIntakePower = -1;
             public static double waitIntakePower = 0;
         }
         public static class TransferPowers {
             public static double collectTransferPower = 0.5;
-            public static double reverseTransferPower = - 0.8;
+            public static double fullReverseTransferPower = -0.8;
             public static double waitTransferPower = 0;
 
         }

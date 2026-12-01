@@ -1,8 +1,5 @@
 package org.firstinspires.ftc.teamcode.Core.Modules.Outtake;
 
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.curveDistanceM;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.curveRpm;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.curveSlope;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.kA;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.kD;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.kI;
@@ -44,24 +41,12 @@ public class Flywheel implements Module {
         encoder = new HighEncoder(sm.motor);
     }
 
-    public static double rpmForDistance(double distance) {
-        return Interpolation.hermite(curveDistanceM, curveRpm, curveSlope, distance);
-    }
-
-    public static boolean inCurveRange(double distance) {
-        return Interpolation.inRange(curveDistanceM, distance);
-    }
 
     public void setTargetRpm(double rpm) {
         targetRpm = rpm;
         pid.setTarget(targetRpm);
     }
 
-    public void setTargetByDistance(double distance) {
-        rpm = rpmForDistance(distance);
-        targetRpm = rpm;
-        pid.setTarget(targetRpm);
-    }
 
     private double calculatePower() {
         pid.setKPID(new double[]{kP, kI, kD});
@@ -72,7 +57,7 @@ public class Flywheel implements Module {
     }
 
     public double readRpm() {
-        return Math.abs(encoder.getRawVelocity()) / ticksPerMotorRev * 60;
+        return encoder.getRawVelocity() / ticksPerMotorRev * 60;
     }
 
     public boolean atTarget() {

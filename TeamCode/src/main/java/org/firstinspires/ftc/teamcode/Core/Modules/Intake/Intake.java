@@ -2,10 +2,10 @@ package org.firstinspires.ftc.teamcode.Core.Modules.Intake;
 
 
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.collectIntakePower;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.reverseIntakePower;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.fullReverseIntakePower;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.IntakePowers.waitIntakePower;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.TransferPowers.collectTransferPower;
-import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.TransferPowers.reverseTransferPower;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.TransferPowers.fullReverseTransferPower;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.IntakeConstants.TransferPowers.waitTransferPower;
 
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -24,49 +24,59 @@ public class Intake implements Module {
     public HighMotor im, tm;
     private double powerIntake = 0, powerTransfer = 0;
     private States state;
-    public boolean canStop = true;
     public enum States{
-        Open,
-        Closed,
+        Collect,
+        Wait,
         Reversed,
+        FullReversed,
     }
 
-    public Intake(HardwareMap hwMap, boolean isAuto) {
+    public Intake(HardwareMap hwMap) {
         im = new HighMotor(hwMap.get(DcMotorEx.class, Constants.DeviceNames.intakeMotorName), 1);
         tm = new HighMotor(hwMap.get(DcMotorEx.class, Constants.DeviceNames.transferMotorName),1);
         tm.motor.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
-    public void SetStates(States state){
+    public void setStates(States state){
         this.state = state;
         switch (state){
-            case Open:
+            case Collect:
                 setPowerIntake(collectIntakePower);
                 setPowerTransfer(collectTransferPower);
                 break;
             case Reversed:
-                setPowerIntake(reverseIntakePower);
-                setPowerTransfer(reverseTransferPower);
+                setPowerIntake(collectIntakePower);
+                setPowerTransfer(fullReverseTransferPower);
                 break;
-            case Closed:
+            case FullReversed:
+                setPowerIntake(fullReverseIntakePower);
+                setPowerTransfer(fullReverseTransferPower);
+                break;
+            case Wait:
                 setPowerIntake(waitIntakePower);
                 setPowerTransfer(waitTransferPower);
                 break;
         }
     }
-    public void Setstates(States state, double time){
+    public void setstates(States state, double time){
         this.state = state;
         switch (state){
-            case Open:
+            case Collect:
                 setPowerIntake(collectIntakePower, time);
                 setPowerTransfer(collectTransferPower, time);
                 break;
             case Reversed:
-                setPowerIntake(reverseIntakePower, time);
-                setPowerTransfer(reverseTransferPower, time);
-            case Closed:
+                setPowerIntake(collectIntakePower, time);
+                setPowerTransfer(fullReverseTransferPower, time);
+                break;
+            case FullReversed:
+                setPowerIntake(fullReverseIntakePower, time);
+                setPowerTransfer(fullReverseTransferPower, time);
+                break;
+            case Wait:
                 setPowerIntake(waitIntakePower, time);
                 setPowerTransfer(waitTransferPower, time);
+                break;
         }
     }
     public void setPowerIntake(double power) {

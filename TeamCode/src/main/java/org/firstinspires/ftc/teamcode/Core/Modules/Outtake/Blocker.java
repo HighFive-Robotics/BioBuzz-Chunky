@@ -83,11 +83,11 @@ public class Blocker implements Module {
         this.targetLeft = targetLeft;
         this.targetRight = targetRight;
         blockerLeft.setPosition(targetLeft, time);
-        blockerRight.setPosition(targetRight, time);
+        blockerRight.setPosition(targetRight);
     }
 
     public boolean atTarget() {
-        return blockerLeft.atTarget() && blockerRight.atTarget();
+        return blockerLeft.atTarget();
     }
 
     public double getTargetLeft() {
