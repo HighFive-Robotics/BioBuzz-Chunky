@@ -50,7 +50,8 @@ public class Constants {
         public static String rightFrontMotorName = "RFM";
         public static String rightBackMotorName = "RBM";
         public static String ptoServoName = "PTO";
-        public static String blockerServoName = "B";
+        public static String leftBlockerServoName = "LB";
+        public static String rightBlockerServoName = "RB";
         public static String armLeftServoName = "FAL";
         public static String armRightServoName = "FAR";
         public static String intakeMotorName = "IM";
@@ -389,11 +390,10 @@ public class Constants {
             public static boolean motorReversed = true;
             public static double ticksPerMotorRev = 28;
 
-            public static double kS = 0.1472;
-            public static double kV = 0.0001917;
-            public static double kA = 0.0001500;
-
-            public static double kP = 0.00;
+            public static double kS = 0.1;
+            public static double kV = 0.00025;
+            public static double kA = 0.0;
+            public static double kP = 0.009255;
             public static double kI = 0.0;
             public static double kD = 0.0;
             public static double maxAccelerationRpmS = 1.0e6;

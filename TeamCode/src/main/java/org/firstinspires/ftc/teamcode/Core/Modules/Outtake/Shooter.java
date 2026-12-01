@@ -5,7 +5,6 @@ import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeCo
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
-import org.firstinspires.ftc.teamcode.Core.Modules.Intake.Blocker;
 import org.firstinspires.ftc.teamcode.Core.Modules.Module;
 
 public class Shooter implements Module {
@@ -15,6 +14,7 @@ public class Shooter implements Module {
     public enum States{
         closed,
         opened,
+
     }
     public Shooter(HardwareMap hwMap, boolean isAuto){
         flywheel = new Flywheel(hwMap);
