@@ -24,6 +24,7 @@ public class Intake implements Module {
     public HighMotor im, tm;
     private double powerIntake = 0, powerTransfer = 0;
     private States state;
+    public boolean canStop = true;
     public enum States{
         Open,
         Closed,

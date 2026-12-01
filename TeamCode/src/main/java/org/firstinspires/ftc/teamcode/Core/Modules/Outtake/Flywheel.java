@@ -30,19 +30,18 @@ import org.firstinspires.ftc.teamcode.Core.Util.Math.Interpolation;
 
 public class Flywheel implements Module {
 
-    private final HighMotor motor;
+    public final HighMotor sm;
     private final HighEncoder encoder;
     private final VelocityPID pid = new VelocityPID(kP, kI, kD, kS, kV, kA, maxAccelerationRpmS);
     private double targetRpm = 0, rpm = 0;
 
-    public Flywheel(HardwareMap hardwareMap) {
-        DcMotorEx sm = hardwareMap.get(DcMotorEx.class, Constants.DeviceNames.flywheelMotorName);
-        sm.setDirection(motorReversed ? DcMotorSimple.Direction.REVERSE : DcMotorSimple.Direction.FORWARD);
-        sm.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        sm.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        sm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
-        motor = new HighMotor(sm);
-        encoder = new HighEncoder(sm);
+    public Flywheel(HardwareMap hwMap) {
+        sm = new HighMotor(hwMap.get(DcMotorEx.class, Constants.DeviceNames.flywheelMotorName));
+        sm.motor.setDirection(motorReversed ? DcMotorSimple.Direction.REVERSE : DcMotorSimple.Direction.FORWARD);
+        sm.motor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        sm.motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        sm.motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        encoder = new HighEncoder(sm.motor);
     }
 
     public static double rpmForDistance(double distance) {
@@ -90,13 +89,13 @@ public class Flywheel implements Module {
     }
 
     public double getPower() {
-        return motor.getPower();
+        return sm.getPower();
     }
 
     @Override
     public void update() {
         rpm = readRpm();
-        motor.setPower(calculatePower());
-        motor.update();
+        sm.setPower(calculatePower());
+        sm.update();
     }
 }

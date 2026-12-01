@@ -2,18 +2,19 @@ package org.firstinspires.ftc.teamcode.Core.Modules.Outtake;
 
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.BlockerConstants.closedPoseLeft;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.BlockerConstants.closedPoseRight;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.closedTargetRPM;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.targetRPM;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.Core.Modules.Module;
 
+
 public class Shooter implements Module {
-    ElapsedTime time = new ElapsedTime();
     public Flywheel flywheel;
     public Blocker blocker;
-    public double powerFlywheel = 0;
+    public double rpmFlywheel = 0, powerFlywheel = 0;
+
     private States state;
     public enum States{
         closed,
@@ -28,19 +29,38 @@ public class Shooter implements Module {
         this.state=state;
         switch (state){
             case opened:
-                setPowerFlywheel(targetRPM);
-
+                setTargetRpm(targetRPM);
+                break;
+            case closed:
+                setPowerFlywheel(closedTargetRPM);
+                blocker.setState(Blocker.States.Closed);
+                break;
         }
+    }
+    public void setState(States state, double time){
+        this.state = state;
+        switch (state){
+            case opened:
+                setTargetRpm(targetRPM);
+
+            case closed:
+                setPowerFlywheel(closedTargetRPM, time);
+                blocker.setState(Blocker.States.Closed);
+        }
+    }
+
+    public void setTargetRpm(double rpm){
+        this.rpmFlywheel = rpm;
+        flywheel.setTargetRpm(rpm);
     }
 
     public void setPowerFlywheel(double power){
         this.powerFlywheel = power;
-        flywheel.setTargetRpm(power);
+        flywheel.sm.setPower(power);
     }
-
     public void setPowerFlywheel(double power, double time){
         this.powerFlywheel = power;
-        flywheel.setTargetRpm(power);
+        flywheel.sm.setPower(power, time);
     }
     public double getPowerFlywheel(){
         return powerFlywheel;
