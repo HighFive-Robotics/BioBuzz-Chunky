@@ -86,9 +86,7 @@ public class Intake implements Module {
         tm.setPower(power, time);
     }
 
-    public double getPowerIntake() {
-        return powerIntake;
-    }
+    public double getPowerIntake() { return powerIntake; }
     public double getPowerTransfer(){
         return powerTransfer;
     }
