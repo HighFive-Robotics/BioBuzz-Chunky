@@ -53,7 +53,7 @@ public class FlywheelAccelerationTest extends LinearOpMode {
         while (opModeIsActive()) {
             for (LynxModule hub : hubs) hub.clearBulkCache();
             double now = timer.seconds();
-            double rpm = -motor.getVelocity() / 28 * 60;
+            double rpm = motor.getVelocity() / 28 * 60;
             samples.add(new double[]{now, rpm});
 
             double pastRpm = Double.NaN;

@@ -377,7 +377,7 @@ public class Constants {
             public static double kP = 0;//0.009255
             public static double kI = 0.0;
             public static double kD = 0.0;
-            public static double maxAccelerationRpmS = 1.0e6;
+            public static double maxAccelerationRpmS = 3822;
             public static double tolerance = 40;
             public static double targetRPM = 3215;
             public static double closedTargetRPM = 0;
