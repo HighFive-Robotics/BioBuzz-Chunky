@@ -5,11 +5,13 @@ import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeCo
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Core.Modules.DriveModule.Follower.SpeediDrive;
 import org.firstinspires.ftc.teamcode.Core.Modules.Outtake.Flywheel;
 import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
 
+@TeleOp
 public class ShooterTest extends LinearOpMode {
     SpeediDrive drive;
     public Flywheel flywheel;
