@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.Core;
+package org.firstinspires.ftc.teamcode.Core.Modules;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -6,8 +6,6 @@ import com.qualcomm.robotcore.util.ElapsedTime;
 import org.firstinspires.ftc.robotcore.external.Telemetry;
 import org.firstinspires.ftc.teamcode.Core.Modules.DriveModule.Follower.SpeediDrive;
 import org.firstinspires.ftc.teamcode.Core.Modules.Intake.Intake;
-import org.firstinspires.ftc.teamcode.Core.Modules.Module;
-import org.firstinspires.ftc.teamcode.Core.Modules.Outtake.Blocker;
 import org.firstinspires.ftc.teamcode.Core.Modules.Outtake.Shooter;
 import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
 
@@ -21,7 +19,7 @@ public class Robot implements Module {
 
     public enum Actions{
         Shoot,
-        Wait,
+        StopShoot,
         None,
     }
     public Robot(HardwareMap hwMap, boolean isAuto, Telemetry telemetry){
@@ -37,7 +35,12 @@ public class Robot implements Module {
         lastAction = action;
         switch (action){
             case Shoot:
-
+                // Aici trebuie sa faceti secventa in care verificati daca shooterul e la target, trageti pe dreapta, detectati
+                // scaderea de viteza din pid si cand ajunge iar la target sa trageti si pe stanga
+                break;
+            case StopShoot:
+                // Aici opriti secventa in cazul in care vreau sa trag doar dreapta sa eliberez bumperul si sa nu traga si stanga
+                break;
         }
     }
     public void start(){

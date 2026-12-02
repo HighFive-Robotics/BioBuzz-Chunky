@@ -331,8 +331,10 @@ public class Constants {
         public static double angularVelocityTolerance = 10;//degrees/s
 
         // Legacy: read by nothing in the current follower, kept so old configs still compile.
-        @Deprecated public static double slowdownDemandThreshold = 0.5;//legacy; recovery now uses geometric error
-        @Deprecated public static double frictionPowerDeadband = 0.10;//legacy measured-velocity friction shaping
+        @Deprecated
+        public static double slowdownDemandThreshold = 0.5;//legacy; recovery now uses geometric error
+        @Deprecated
+        public static double frictionPowerDeadband = 0.10;//legacy measured-velocity friction shaping
     }
 
     // Not part of the calibration order: the optional vectorial spline follower, plus the sampling
@@ -350,13 +352,14 @@ public class Constants {
 
     public static class IntakeConstants {
 
-
         @Config
         public static class IntakePowers {
             public static double collectIntakePower = 0.75;
             public static double fullReverseIntakePower = -1;
             public static double waitIntakePower = 0;
         }
+
+        @Config
         public static class TransferPowers {
             public static double collectTransferPower = 0.5;
             public static double fullReverseTransferPower = -0.8;
@@ -366,28 +369,17 @@ public class Constants {
 
     }
 
-    public static class OuttakeConstants{
-        @Config
-        public static class HoodConstants {
-            public static double minHoodDeg = 12.5;
-            public static double maxHoodDeg = 35.0;
-            public static double servoPosAtMinHood = 0.05;
-            public static double servoPosAtMaxHood = 0.626;
-
-            public static double[] curveDistanceM = {0.750, 1.000, 1.500, 2.000, 2.500, 3.000, 3.500};
-            public static double[] curveHoodDeg = {15.00, 19.00, 26.00, 32.00, 35.00, 35.00, 35.00};
-            public static double[] curveSlope = {16.666667, 15.044776, 12.923077, 8.000000, 0.000000, 0.000000, 0.000000};
-        }
+    public static class OuttakeConstants {
 
         @Config
         public static class FlywheelConstants {
             public static boolean motorReversed = true;
             public static double ticksPerMotorRev = 28;
 
-            public static double kS = 0.1;
-            public static double kV = 0.00025;
+            public static double kS = 0;//0.1
+            public static double kV = 0;//0.00025
             public static double kA = 0.0;
-            public static double kP = 0.009255;
+            public static double kP = 0;//0.009255
             public static double kI = 0.0;
             public static double kD = 0.0;
             public static double maxAccelerationRpmS = 1.0e6;
@@ -395,15 +387,9 @@ public class Constants {
             public static double targetRPM = 3215;
             public static double closedTargetRPM = 0;
 
-            /*
-            public static double shotDropFraction = 0.03;
-            public static double maxSpeedFraction = 0.95;
-            public static double manualRpmMultiplier = 1.0;*/
-
-            public static double[] curveDistanceM = {0.750, 1.000, 1.500, 2.000, 2.500, 3.000, 3.500};
-            public static double[] curveRpm = {2307.0, 2367.0, 2516.0, 2695.0, 2875.0, 3050.0, 3239.0};
-            public static double[] curveSlope = {220.666667, 262.726531, 325.256098, 358.997214, 354.929577, 363.461538, 392.000000};
         }
+
+        @Config
         public static class BlockerConstants {
             public static double closedPoseLeft = 1;
             public static double closedPoseRight = 0.5;

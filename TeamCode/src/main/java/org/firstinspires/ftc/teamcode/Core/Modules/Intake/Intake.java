@@ -79,6 +79,11 @@ public class Intake implements Module {
                 break;
         }
     }
+
+    public States getState(){
+        return state;
+    }
+
     public void setPowerIntake(double power) {
         this.powerIntake = power;
         im.setPower(power);
