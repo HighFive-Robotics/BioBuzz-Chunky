@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.OpModes.TeleOps;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.targetRPM;
 
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.Core.Modules.Intake.Intake;
@@ -10,6 +11,7 @@ import org.firstinspires.ftc.teamcode.Core.Modules.Outtake.Blocker;
 import org.firstinspires.ftc.teamcode.Core.Modules.Robot;
 import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
 
+@TeleOp
 public class TeleOpFieldCentric extends LinearOpMode {
     public Robot robot;
 

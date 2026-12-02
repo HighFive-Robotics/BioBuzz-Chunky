@@ -370,7 +370,7 @@ public class Constants {
         public static class FlywheelConstants {
             public static boolean motorReversed = true;
             public static double ticksPerMotorRev = 28;
-
+            public static double targetTest = 3300;
             public static double kS = 0;//0.1
             public static double kV = 0;//0.00025
             public static double kA = 0.0;
