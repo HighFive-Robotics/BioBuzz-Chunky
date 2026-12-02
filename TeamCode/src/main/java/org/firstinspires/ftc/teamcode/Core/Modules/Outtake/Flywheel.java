@@ -34,7 +34,6 @@ public class Flywheel implements Module {
 
     public Flywheel(HardwareMap hwMap) {
         sm = new HighMotor(hwMap.get(DcMotorEx.class, Constants.DeviceNames.flywheelMotorName));
-        sm.motor.setDirection(motorReversed ? DcMotorSimple.Direction.REVERSE : DcMotorSimple.Direction.FORWARD);
         sm.motor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
         sm.motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         sm.motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);

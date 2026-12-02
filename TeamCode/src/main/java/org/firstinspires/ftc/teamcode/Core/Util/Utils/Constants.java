@@ -371,10 +371,10 @@ public class Constants {
             public static boolean motorReversed = true;
             public static double ticksPerMotorRev = 28;
             public static double targetTest = 3300;
-            public static double kS = 0;//0.1
-            public static double kV = 0;//0.00025
-            public static double kA = 0.0;
-            public static double kP = 0;//0.009255
+            public static double kS = 0.07;//0.1
+            public static double kV = 0.000166;//0.00025
+            public static double kA = 0.00026;
+            public static double kP = 0.00076;//0.009255
             public static double kI = 0.0;
             public static double kD = 0.0;
             public static double maxAccelerationRpmS = 3822;
