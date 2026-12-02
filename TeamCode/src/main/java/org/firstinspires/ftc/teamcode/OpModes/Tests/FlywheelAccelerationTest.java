@@ -37,7 +37,6 @@ public class FlywheelAccelerationTest extends LinearOpMode {
         for (LynxModule hub : hubs) hub.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL);
 
         DcMotorEx motor = hardwareMap.get(DcMotorEx.class, flywheelMotorName);
-        motor.setDirection(DcMotorSimple.Direction.REVERSE);
         motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
         motor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
