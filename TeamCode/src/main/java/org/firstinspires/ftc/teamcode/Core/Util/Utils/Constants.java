@@ -49,17 +49,12 @@ public class Constants {
         public static String leftBackMotorName = "LBM";
         public static String rightFrontMotorName = "RFM";
         public static String rightBackMotorName = "RBM";
-        public static String ptoServoName = "PTO";
-        public static String leftBlockerServoName = "LB";
-        public static String rightBlockerServoName = "RB";
-        public static String armLeftServoName = "FAL";
-        public static String armRightServoName = "FAR";
-        public static String intakeMotorName = "IM";
-        public static String transferMotorName = "TM";
-        public static String breakBeamNameUp = "BU";
-        public static String breakBeamNameDown = "BD";
-        public static String hoodServoName = "H";
-        public static String flywheelMotorName = "SM";
+        public static String leftBlockerServoName = "cl";
+        public static String rightBlockerServoName = "cr";
+
+        public static String intakeMotorName = "im";
+        public static String transferMotorName = "tm";
+        public static String flywheelMotorName = "sm";
         public static String pinPointName = "odo";
     }
 
