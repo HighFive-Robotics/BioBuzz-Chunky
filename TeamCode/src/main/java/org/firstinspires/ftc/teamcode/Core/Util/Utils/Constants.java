@@ -75,15 +75,15 @@ public class Constants {
         // Only the GoToPoint wrapper uses these; the LQR follower uses its own kS from Step 6.
         // Existing Step 3 values converted once from 12V by multiplying by 12/13.
         public static double[] minPowersToOvercomeStaticFriction = new double[]{
-                0.2967456246153847,// leftFront
-                0.35436478769230767,// leftBack
-                0.3109573702564103,// rightFront
-                0.39258516// rightBack
+                0.3335,// leftFront
+                0.317,// leftBack
+                0.3305,// rightFront
+                0.314// rightBack
         };
         // FILL IN from "Kinetic Kstatic Tuner", already normalized to the same 13V convention.
-        public static double minPowerToOvercomeKineticFriction = 0.13938461538461538;
+        public static double minPowerToOvercomeKineticFriction = 0.151;
         // FILL IN from "SWITCH_FROM_STATIC_TO_KINETIC_FRICTIONTuner".
-        public static final int SWITCH_FROM_STATIC_TO_KINETIC_FRICTION = 94;//In MS
+        public static final int SWITCH_FROM_STATIC_TO_KINETIC_FRICTION = 85;//In MS
 
         // Not calibration: optional slow-down multipliers for GoToPoint. Keep at 1 while calibrating.
         // The final copies hold the value to return to, so each pair must stay in this order.
@@ -119,9 +119,9 @@ public class Constants {
 
         // FILL IN from "Odometry Pod Offsets Tuner" AFTER the directions above are right.
         //how far SIDEWAYS (mm) from the robot's center of rotation the X (forward) pod is: LEFT of center is positive, RIGHT is negative
-        public static double xPodOffsetInMM = -5.266441104309589;
+        public static double xPodOffsetInMM =166.9409;
         //how far FORWARD (mm) from the robot's center of rotation the Y (strafe) pod is: FORWARD of center is positive, BACKWARDS is negative
-        public static double yPodOffsetInMM = -44.75049310156336;
+        public static double yPodOffsetInMM =35.2027;
 
         // Pod travel in cm per tick, also used by "Odometry Pod Offsets Tuner".
         // Match your installed pods: 4-bar = 1 / (19.89436789 * 10), swingarm = 1 / (13.26291192 * 10).
@@ -131,7 +131,7 @@ public class Constants {
         // Not used by the Pinpoint path: TwoWheelLocalizer only.
         public static double perpXTicks = 0.0; // x position of the perpendicular encoder (in tick units)
         public static double parYTicks = 0.0; // y position of the parallel encoder (in tick units)
-        public static RevHubOrientationOnRobot.LogoFacingDirection logoFacingDirection = RevHubOrientationOnRobot.LogoFacingDirection.LEFT;
+        public static RevHubOrientationOnRobot.LogoFacingDirection logoFacingDirection = RevHubOrientationOnRobot.LogoFacingDirection.RIGHT;
         public static RevHubOrientationOnRobot.UsbFacingDirection usbFacingDirection = RevHubOrientationOnRobot.UsbFacingDirection.FORWARD;
     }
 
@@ -140,8 +140,8 @@ public class Constants {
         // ---- Step 4: physical braking -----------------------------------------------------------
         // FILL IN from "Braking Deceleration Tuner": axis 0 gives forwardDeceleration, axis 1 gives
         // lateralDeceleration (cm/s^2). Check the prediction in "Test Predicted Pose" before moving on.
-        public static double forwardDeceleration = 327.2165639987773; //Deceleration for velocity-based stopping
-        public static double lateralDeceleration = 317.42280055717083;
+        public static double forwardDeceleration = 340; //Deceleration for velocity-based stopping
+        public static double lateralDeceleration = 380;
         public static boolean shouldUsePhysicalBraking = true;//TODO IF THIS IS TRUE DO NOT ADD kD TO THE tPIDCoeff_GoToPoint AND ADJUST (xDeceleration and yDeceleration) INSTEAD
 
         // ---- Step 5: GoToPoint PID --------------------------------------------------------------
@@ -153,8 +153,8 @@ public class Constants {
         //slower, precise PID used near the target for the final adjustment
         public static boolean useFinalAdj = true;
         public static PIDCoefficients
-                tPIDCoeff_finalAdj = new PIDCoefficients(0.1, 0, 0.005),
-                hPIDCoeff_finalAdj = new PIDCoefficients(0.7, 0, 0.0075);
+                tPIDCoeff_finalAdj = new PIDCoefficients(0.13, 0, 0.0096),
+                hPIDCoeff_finalAdj = new PIDCoefficients(0.675, 0, 0.0085);
 
         // Not calibration: when GoToPoint considers itself stopped and whether it keeps holding.
         public static double velocityThreshold = 7; //velocity treshold for knowing when the robot is stopped quicker than becoming 0

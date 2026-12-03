@@ -23,7 +23,7 @@ public class Robot implements Module {
     public Shooter shooter;
     public Intake intake;
     public SpeediDrive drive;
-    private int shootStateRight = 0, shootStateLeft = 0;
+    private int shootStateRight = 0, shootStateLeft = 0, shootStateAuto = 0;
     boolean isAuto;
 
     public enum Actions {
@@ -31,6 +31,8 @@ public class Robot implements Module {
         ShootLeft,
         StopShootRight,
         StopShootLeft,
+        ShootAuto,
+        StopShootAuto,
         None,
     }
 
@@ -64,6 +66,13 @@ public class Robot implements Module {
                 break;
             case StopShootLeft:
                 shootStateLeft = 0;
+                shooter.blocker.setState(Blocker.States.Closed);
+                break;
+            case ShootAuto:
+                shootStateAuto = 1;
+                break;
+            case StopShootAuto:
+                shootStateAuto = 0;
                 shooter.blocker.setState(Blocker.States.Closed);
                 break;
         }
@@ -102,7 +111,7 @@ public class Robot implements Module {
                 case 4:
                     if (hasShot()) {
                         shooter.blocker.setState(Blocker.States.CloseLeft);
-                        shootStateRight = 1;
+                        shootStateRight = 0;
                     }
                     break;
             }
@@ -134,6 +143,36 @@ public class Robot implements Module {
                     if (hasShot()) {
                         shooter.blocker.setState(Blocker.States.CloseRight);
                         shootStateLeft = 1;
+                    }
+                    break;
+            }
+        }
+        if (lastAction == Actions.ShootRight){
+            switch (shootStateAuto) {
+                case 1:
+                    if (shooter.atTarget()) {
+                        shooter.blocker.setState(Blocker.States.OpenRight);
+                        timerShoot.reset();
+                        shootStateAuto++;
+                    }
+                    break;
+                case 2:
+                    if (hasShot()) {
+                        shooter.blocker.setState(Blocker.States.CloseRight);
+                        shootStateAuto++;
+                    }
+                    break;
+                case 3:
+                    if (shooter.atTarget()) {
+                        shooter.blocker.setState(Blocker.States.OpenLeft);
+                        timerShoot.reset();
+                        shootStateAuto = 4;
+                    }
+                    break;
+                case 4:
+                    if (hasShot()) {
+                        shooter.blocker.setState(Blocker.States.CloseLeft);
+                        shootStateAuto = 0;
                     }
                     break;
             }
