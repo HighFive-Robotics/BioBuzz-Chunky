@@ -46,8 +46,8 @@ public class Intake implements Module {
                 setPowerTransfer(collectTransferPower);
                 break;
             case Reversed:
-                setPowerIntake(collectIntakePower);
-                setPowerTransfer(fullReverseTransferPower);
+                setPowerIntake(fullReverseIntakePower);
+                setPowerTransfer(collectTransferPower);
                 break;
             case FullReversed:
                 setPowerIntake(fullReverseIntakePower);
@@ -68,8 +68,8 @@ public class Intake implements Module {
                 setPowerTransfer(collectTransferPower, time);
                 break;
             case Reversed:
-                setPowerIntake(collectIntakePower, time);
-                setPowerTransfer(fullReverseTransferPower, time);
+                setPowerIntake(fullReverseIntakePower, time);
+                setPowerTransfer(collectTransferPower, time);
                 break;
             case FullReversed:
                 setPowerIntake(fullReverseIntakePower, time);

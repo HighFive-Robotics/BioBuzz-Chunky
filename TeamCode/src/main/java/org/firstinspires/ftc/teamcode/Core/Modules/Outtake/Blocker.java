@@ -22,6 +22,8 @@ public class Blocker implements Module {
     public enum States {
         Open,
         Closed,
+        CloseRight,
+        CloseLeft,
         OpenRight,
         OpenLeft,
     }
@@ -44,11 +46,17 @@ public class Blocker implements Module {
             case Closed:
                 setTarget(closedPoseLeft, closedPoseRight);
                 break;
+            case CloseLeft:
+                setTarget(closedPoseLeft, targetRight);
+                break;
+            case CloseRight:
+                setTarget(targetLeft, closedPoseRight);
+                break;
             case OpenRight:
-                setTarget(closedPoseLeft, openPoseRight);
+                setTarget(targetLeft, openPoseRight);
                 break;
             case OpenLeft:
-                setTarget(openPoseLeft, closedPoseRight);
+                setTarget(openPoseLeft, targetRight);
                 break;
         }
     }
@@ -62,11 +70,17 @@ public class Blocker implements Module {
             case Closed:
                 setTarget(closedPoseLeft, closedPoseRight, time);
                 break;
+            case CloseLeft:
+                setTarget(closedPoseLeft, targetRight, time);
+                break;
+            case CloseRight:
+                setTarget(targetLeft, closedPoseRight, time);
+                break;
             case OpenRight:
-                setTarget(closedPoseLeft, openPoseRight, time);
+                setTarget(targetLeft, openPoseRight, time);
                 break;
             case OpenLeft:
-                setTarget(openPoseLeft, closedPoseRight, time);
+                setTarget(openPoseLeft, targetRight, time);
                 break;
         }
     }

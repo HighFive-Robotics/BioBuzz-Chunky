@@ -63,10 +63,10 @@ public class Constants {
         // ---- Step 1: motor directions -----------------------------------------------------------
         // FILL IN from "MotorConfigTest": flip the flag of any wheel that spins backwards there.
         // Then drive by hand: if a positive turn goes counter-clockwise, flip shouldReverseHeadingPower.
-        public static boolean shouldReverseLeftForwardMotor = false;
-        public static boolean shouldReverseRightForwardMotor = true;
-        public static boolean shouldReverseLeftBackMotor = false;
-        public static boolean shouldReverseRightBackMotor = true;
+        public static boolean shouldReverseLeftForwardMotor = true;
+        public static boolean shouldReverseRightForwardMotor = false;
+        public static boolean shouldReverseLeftBackMotor = true;
+        public static boolean shouldReverseRightBackMotor = false;
         public static boolean shouldReverseHeadingPower = false;
 
         // ---- Step 3: GoToPoint friction ---------------------------------------------------------
@@ -357,8 +357,8 @@ public class Constants {
 
         @Config
         public static class TransferPowers {
-            public static double collectTransferPower = 0.5;
-            public static double fullReverseTransferPower = -0.8;
+            public static double collectTransferPower = 0.8;
+            public static double fullReverseTransferPower = -1;
             public static double waitTransferPower = 0;
 
         }
@@ -366,18 +366,6 @@ public class Constants {
     }
 
     public static class OuttakeConstants {
-        @Config
-        public static class HoodConstants {
-            public static double minHoodDeg = 12.5;
-            public static double maxHoodDeg = 35.0;
-            public static double servoPosAtMinHood = 0.05;
-            public static double servoPosAtMaxHood = 0.626;
-
-            public static double[] curveDistanceM = {0.750, 1.000, 1.500, 2.000, 2.500, 3.000, 3.500};
-            public static double[] curveHoodDeg = {15.00, 19.00, 26.00, 32.00, 35.00, 35.00, 35.00};
-            public static double[] curveSlope = {16.666667, 15.044776, 12.923077, 8.000000, 0.000000, 0.000000, 0.000000};
-        }
-
 
         @Config
         public static class FlywheelConstants {
@@ -387,7 +375,7 @@ public class Constants {
             public static double kS = 0.07;//0.1
             public static double kV = 0.000166;//0.00025
             public static double kA = 0.00026;
-            public static double kP = 0.00076;//0.009255
+            public static double kP = 0.004;//0.009255
             public static double kI = 0.0;
             public static double kD = 0.0;
             public static double maxAccelerationRpmS = 3822;
@@ -399,10 +387,10 @@ public class Constants {
 
         @Config
         public static class BlockerConstants {
-            public static double closedPoseLeft = 1;
-            public static double closedPoseRight = 0.5;
-            public static double openPoseLeft = 0.5;
-            public static double openPoseRight = 0.8;
+            public static double closedPoseLeft = 0.5;
+            public static double closedPoseRight = 0.8;
+            public static double openPoseLeft = 1;
+            public static double openPoseRight = 0.5;
         }
     }
 }

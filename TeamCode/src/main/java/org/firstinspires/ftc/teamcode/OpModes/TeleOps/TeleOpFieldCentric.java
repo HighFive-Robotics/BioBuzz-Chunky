@@ -19,6 +19,7 @@ public class TeleOpFieldCentric extends LinearOpMode {
     public void runOpMode() throws InterruptedException {
         robot = new Robot(hardwareMap, false, telemetry);
         waitForStart();
+        robot.start();
         robot.shooter.setTargetRpm(targetRPM);
         while (opModeIsActive()) {
             if (gamepad1.psWasPressed()) {
@@ -27,7 +28,7 @@ public class TeleOpFieldCentric extends LinearOpMode {
 
             robot.drive.driveFieldCentric(gamepad1, robot.drive.localizer.getPoseEstimate().getHeading(AngleUnit.RADIANS));
 
-            if (gamepad1.rightTriggerWasPressed()) {
+            if (gamepad1.rightBumperWasPressed()) {
                 if (robot.intake.getState() == Intake.States.Collect) {
                     robot.intake.setStates(Intake.States.Wait);
                 } else {
@@ -35,7 +36,7 @@ public class TeleOpFieldCentric extends LinearOpMode {
                 }
             }
 
-            if (gamepad1.leftTriggerWasPressed()) {
+            if (gamepad1.leftBumperWasPressed()) {
                 if (robot.intake.getState() == Intake.States.Reversed) {
                     robot.intake.setStates(Intake.States.Wait);
                 } else {
@@ -47,42 +48,22 @@ public class TeleOpFieldCentric extends LinearOpMode {
                 robot.intake.setStates(Intake.States.FullReversed);
             }
 
-            if (gamepad1.rightBumperWasPressed()) {
-                robot.setAction(Robot.Actions.Shoot);
-            } else if (gamepad1.rightBumperWasReleased()) {
-                robot.setAction(Robot.Actions.StopShoot);
-
-                if (gamepad1.triangleWasPressed()) {
-                    robot.intake.setStates(Intake.States.Wait);
-                }
-                if (gamepad1.leftBumperWasPressed()) {
-                    robot.intake.setStates(Intake.States.Reversed);
-                }
-                if (gamepad1.circleWasPressed()) {
-                    robot.intake.setStates(Intake.States.FullReversed);
-                }
-                if (gamepad1.right_trigger >= 0.5 && robot.shooter.flywheel.atTarget()) {
-                    robot.shooter.blocker.setState(Blocker.States.OpenRight);
-                } else if (gamepad1.rightTriggerWasReleased()) {
-                    robot.shooter.blocker.setState(Blocker.States.Closed);
-
-                }
-
-                if (gamepad1.left_bumper && robot.shooter.flywheel.atTarget()) {
-                    robot.shooter.blocker.setState(Blocker.States.OpenLeft);
-
-                } else if (gamepad1.leftBumperWasReleased()) {
-
-                } else if (gamepad1.leftTriggerWasReleased()) {
-                    robot.shooter.blocker.setState(Blocker.States.Closed);
-                }
-                if (gamepad1.crossWasPressed() && robot.shooter.flywheel.atTarget()) {
-                    robot.shooter.blocker.setState(Blocker.States.Open);
-                } else if (gamepad1.crossWasReleased()) {
-
-                    robot.shooter.blocker.setState(Blocker.States.Closed);
-                }
+            if (gamepad1.triangleWasPressed()) {
+                robot.intake.setStates(Intake.States.Wait);
             }
+
+            if (gamepad1.rightTriggerWasPressed()) {
+                robot.setAction(Robot.Actions.ShootRight);
+            } else if (gamepad1.rightTriggerWasReleased()) {
+                robot.setAction(Robot.Actions.StopShootRight);
+            }
+
+            if (gamepad1.leftTriggerWasPressed()) {
+                robot.setAction(Robot.Actions.ShootLeft);
+            } else if (gamepad1.leftTriggerWasReleased()) {
+                robot.setAction(Robot.Actions.StopShootLeft);
+            }
+
             robot.update();
         }
     }

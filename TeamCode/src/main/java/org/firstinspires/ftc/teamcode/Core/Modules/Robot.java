@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.Core.Modules;
 
+import com.qualcomm.hardware.lynx.LynxModule;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
@@ -9,61 +10,62 @@ import org.firstinspires.ftc.teamcode.Core.Modules.Intake.Intake;
 import org.firstinspires.ftc.teamcode.Core.Modules.Outtake.Blocker;
 import org.firstinspires.ftc.teamcode.Core.Modules.Outtake.Shooter;
 import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
+import org.firstinspires.ftc.teamcode.Core.Util.Utils.Globals;
+
+import java.util.List;
 
 public class Robot implements Module {
+
+    HardwareMap hardwareMap;
     ElapsedTime timerShoot = new ElapsedTime();
+    public List<LynxModule> allHubs;
     public Actions lastAction = Actions.None;
     public Shooter shooter;
     public Intake intake;
     public SpeediDrive drive;
-    private int shootState = 0;
+    private int shootStateRight = 0, shootStateLeft = 0;
     boolean isAuto;
 
     public enum Actions {
-        Shoot,
-        StopShoot,
+        ShootRight,
+        ShootLeft,
+        StopShootRight,
+        StopShootLeft,
         None,
     }
 
     public Robot(HardwareMap hwMap, boolean isAuto, Telemetry telemetry) {
+        hardwareMap = hwMap;
         this.isAuto = isAuto;
         drive = new SpeediDrive(hwMap, new Pose(), telemetry, true, false);
         drive.localizer.odo.recalibrateIMU();
         shooter = new Shooter(hwMap, isAuto);
         intake = new Intake(hwMap);
+
+        allHubs = hardwareMap.getAll(LynxModule.class);
+        for (LynxModule hub : allHubs) {
+            hub.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL);
+        }
     }
 
 
     public void setAction(Actions action) {
         lastAction = action;
         switch (action) {
-            case Shoot:
-                switch (shootState){
-                    case 0:
-                        if (shooter.atTarget()){
-                            shooter.blocker.setState(Blocker.States.OpenRight);
-                            timerShoot.reset();
-                            shootState++;
-                        }
-                        break;
-                    case 1:
-                        shootState++;
-                        break;
-                    case 2:
-                        if (shooter.atTarget()){
-                            shooter.blocker.setState(Blocker.States.OpenLeft);
-                            timerShoot.reset();
-                        }
-                        break;
-                }
-                // Aici trebuie sa faceti secventa in care verificati daca shooterul e la target, trageti pe dreapta, detectati
-                // scaderea de viteza din pid si cand ajunge iar la target sa trageti si pe stanga
+            case ShootRight:
+                shootStateRight = 1;
                 break;
-            case StopShoot:
-                shootState = 0;
+            case StopShootRight:
+                shootStateRight = 0;
                 shooter.blocker.setState(Blocker.States.Closed);
                 break;
-                // Aici opriti secventa in cazul in care vreau sa trag doar dreapta sa eliberez bumperul si sa nu traga si stanga
+            case ShootLeft:
+                shootStateLeft = 1;
+                break;
+            case StopShootLeft:
+                shootStateLeft = 0;
+                shooter.blocker.setState(Blocker.States.Closed);
+                break;
         }
     }
 
@@ -73,8 +75,80 @@ public class Robot implements Module {
 
     @Override
     public void update() {
+        Globals.voltage = hardwareMap.voltageSensor.iterator().next().getVoltage();
+
+        if (lastAction == Actions.ShootRight) {
+            switch (shootStateRight) {
+                case 1:
+                    if (shooter.atTarget()) {
+                        shooter.blocker.setState(Blocker.States.OpenRight);
+                        timerShoot.reset();
+                        shootStateRight++;
+                    }
+                    break;
+                case 2:
+                    if (hasShot()) {
+                        shooter.blocker.setState(Blocker.States.CloseRight);
+                        shootStateRight++;
+                    }
+                    break;
+                case 3:
+                    if (shooter.atTarget()) {
+                        shooter.blocker.setState(Blocker.States.OpenLeft);
+                        timerShoot.reset();
+                        shootStateRight = 4;
+                    }
+                    break;
+                case 4:
+                    if (hasShot()) {
+                        shooter.blocker.setState(Blocker.States.CloseLeft);
+                        shootStateRight = 1;
+                    }
+                    break;
+            }
+        }
+
+        if (lastAction == Actions.ShootLeft) {
+            switch (shootStateLeft) {
+                case 1:
+                    if (shooter.atTarget()) {
+                        shooter.blocker.setState(Blocker.States.OpenLeft);
+                        timerShoot.reset();
+                        shootStateLeft++;
+                    }
+                    break;
+                case 2:
+                    if (hasShot()) {
+                        shooter.blocker.setState(Blocker.States.CloseLeft);
+                        shootStateLeft++;
+                    }
+                    break;
+                case 3:
+                    if (shooter.atTarget()) {
+                        shooter.blocker.setState(Blocker.States.OpenRight);
+                        timerShoot.reset();
+                        shootStateLeft = 4;
+                    }
+                    break;
+                case 4:
+                    if (hasShot()) {
+                        shooter.blocker.setState(Blocker.States.CloseRight);
+                        shootStateLeft = 1;
+                    }
+                    break;
+            }
+        }
+
         drive.update();
         shooter.update();
         intake.update();
+
+        for (LynxModule hub : allHubs) {
+            hub.clearBulkCache();
+        }
+    }
+
+    public boolean hasShot() {
+        return timerShoot.milliseconds() >= 500 || (shooter.flywheel.getTargetRpm() - shooter.flywheel.getRpm() >= 75);
     }
 }
