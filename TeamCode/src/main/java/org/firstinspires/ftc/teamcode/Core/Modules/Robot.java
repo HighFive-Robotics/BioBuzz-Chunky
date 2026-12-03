@@ -50,6 +50,20 @@ public class Robot implements Module {
         }
     }
 
+    public Robot(HardwareMap hwMap, Pose pose, boolean isAuto, Telemetry telemetry) {
+        hardwareMap = hwMap;
+        this.isAuto = isAuto;
+        drive = new SpeediDrive(hwMap, pose, telemetry, true, false);
+        drive.localizer.odo.recalibrateIMU();
+        shooter = new Shooter(hwMap, isAuto);
+        intake = new Intake(hwMap);
+
+        allHubs = hardwareMap.getAll(LynxModule.class);
+        for (LynxModule hub : allHubs) {
+            hub.setBulkCachingMode(LynxModule.BulkCachingMode.MANUAL);
+        }
+    }
+
 
     public void setAction(Actions action) {
         lastAction = action;
@@ -147,7 +161,7 @@ public class Robot implements Module {
                     break;
             }
         }
-        if (lastAction == Actions.ShootRight){
+        if (lastAction == Actions.ShootAuto){
             switch (shootStateAuto) {
                 case 1:
                     if (shooter.atTarget()) {
@@ -172,7 +186,7 @@ public class Robot implements Module {
                 case 4:
                     if (hasShot()) {
                         shooter.blocker.setState(Blocker.States.CloseLeft);
-                        shootStateAuto = 0;
+                        setAction(Actions.StopShootAuto);
                     }
                     break;
             }

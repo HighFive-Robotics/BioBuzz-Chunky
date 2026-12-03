@@ -20,13 +20,12 @@ public class AutoSolo extends LinearOpMode {
 
         @Override
         public void runOpMode() throws InterruptedException {
-            SpeediDrive drive = new SpeediDrive(hardwareMap, new Pose(0, 0, DistanceUnit.CM, 90, AngleUnit.DEGREES), telemetry, true, true);
+            robot = new Robot(hardwareMap, new Pose(0,0, DistanceUnit.CM,90, AngleUnit.DEGREES), true, telemetry);
             try {
                 sleep(500);
             } catch (RuntimeException e) {
                 throw new RuntimeException(e);
             }
-            robot = new Robot(hardwareMap, false, telemetry);
             waitForStart();
             robot.start();
             timer.reset();
@@ -34,50 +33,43 @@ public class AutoSolo extends LinearOpMode {
             while (opModeIsActive()) {
                 switch (state) {
                     case 0:
-                        drive.setTargetPose(new Pose(-10, 0, DistanceUnit.CM, 90, AngleUnit.DEGREES), true);
-                        state++;
-                        break;
-                    case 1:
-                        if (timer.milliseconds() >= 1000) {
-                            state++;
-                        }
+                        robot.drive.setTargetPose(new Pose(-10, 0, DistanceUnit.CM, 90, AngleUnit.DEGREES), true);
+                        state = 2;
                         break;
                     case 2:
                         robot.setAction(Robot.Actions.ShootAuto);
                             timer.reset();
                             state++;
-
                         break;
                     case 3:
-                        if (timer.milliseconds() >= 2000)
+                        if (robot.lastAction == Robot.Actions.StopShootAuto)
                             state++;
                         break;
                     case 4:
-                        if (drive.isDone()) {
-                            drive.setTargetPose(new Pose(-10, -50, DistanceUnit.CM, 90, AngleUnit.DEGREES), true);
+                        if (robot.drive.isDone()) {
+                            robot.drive.setTargetPose(new Pose(-10, -50, DistanceUnit.CM, 90, AngleUnit.DEGREES), true);
                             state++;
                         }
                         break;
                     case 5:
-                        if (drive.isDone()) {
-                            drive.setTargetPose(new Pose(-110, -50, DistanceUnit.CM, 90, AngleUnit.DEGREES), true);
+                        if (robot.drive.isDone()) {
+                            robot.drive.setTargetPose(new Pose(-110, -50, DistanceUnit.CM, 90, AngleUnit.DEGREES), true);
                             state++;
                         }
                         break;
                     case 6:
-                        if (drive.isDone()) {
-                            drive.setTargetPose(new Pose(-110, -210, DistanceUnit.CM, 0, AngleUnit.DEGREES), true);
+                        if (robot.drive.isDone()) {
+                            robot.drive.setTargetPose(new Pose(-110, -210, DistanceUnit.CM, 0, AngleUnit.DEGREES), true);
                             state++;
                         }
                         break;
                     case 7:
-                        if (drive.isDone()) {
-                            drive.setTargetPose(new Pose(-130, -210, DistanceUnit.CM, 0, AngleUnit.DEGREES), true);
+                        if (robot.drive.isDone()) {
+                            robot.drive.setTargetPose(new Pose(-130, -210, DistanceUnit.CM, 0, AngleUnit.DEGREES), true);
                             state++;
                         }
                         break;
                 }
-                drive.update();
                 robot.update();
             }
         }
