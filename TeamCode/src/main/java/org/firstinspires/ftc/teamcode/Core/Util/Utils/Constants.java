@@ -354,6 +354,7 @@ public class Constants {
             public static double waitIntakePower = 0;
         }
 
+
         @Config
         public static class TransferPowers {
             public static double collectTransferPower = 0.5;
@@ -365,6 +366,18 @@ public class Constants {
     }
 
     public static class OuttakeConstants {
+        @Config
+        public static class HoodConstants {
+            public static double minHoodDeg = 12.5;
+            public static double maxHoodDeg = 35.0;
+            public static double servoPosAtMinHood = 0.05;
+            public static double servoPosAtMaxHood = 0.626;
+
+            public static double[] curveDistanceM = {0.750, 1.000, 1.500, 2.000, 2.500, 3.000, 3.500};
+            public static double[] curveHoodDeg = {15.00, 19.00, 26.00, 32.00, 35.00, 35.00, 35.00};
+            public static double[] curveSlope = {16.666667, 15.044776, 12.923077, 8.000000, 0.000000, 0.000000, 0.000000};
+        }
+
 
         @Config
         public static class FlywheelConstants {

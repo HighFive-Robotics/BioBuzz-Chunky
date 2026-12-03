@@ -24,7 +24,8 @@ public class Intake implements Module {
     public HighMotor im, tm;
     private double powerIntake = 0, powerTransfer = 0;
     private States state;
-    public enum States{
+
+    public enum States {
         Collect,
         Wait,
         Reversed,
@@ -33,13 +34,13 @@ public class Intake implements Module {
 
     public Intake(HardwareMap hwMap) {
         im = new HighMotor(hwMap.get(DcMotorEx.class, Constants.DeviceNames.intakeMotorName), 1);
-        tm = new HighMotor(hwMap.get(DcMotorEx.class, Constants.DeviceNames.transferMotorName),1);
+        tm = new HighMotor(hwMap.get(DcMotorEx.class, Constants.DeviceNames.transferMotorName), 1);
         tm.motor.setDirection(DcMotorSimple.Direction.REVERSE);
     }
 
-    public void setStates(States state){
+    public void setStates(States state) {
         this.state = state;
-        switch (state){
+        switch (state) {
             case Collect:
                 setPowerIntake(collectIntakePower);
                 setPowerTransfer(collectTransferPower);
@@ -58,9 +59,10 @@ public class Intake implements Module {
                 break;
         }
     }
-    public void setstates(States state, double time){
+
+    public void setstates(States state, double time) {
         this.state = state;
-        switch (state){
+        switch (state) {
             case Collect:
                 setPowerIntake(collectIntakePower, time);
                 setPowerTransfer(collectTransferPower, time);
@@ -88,7 +90,8 @@ public class Intake implements Module {
         this.powerIntake = power;
         im.setPower(power);
     }
-    public void setPowerTransfer(double power){
+
+    public void setPowerTransfer(double power) {
         this.powerTransfer = power;
         tm.setPower(power);
     }
@@ -97,13 +100,17 @@ public class Intake implements Module {
         this.powerIntake = power;
         im.setPower(power, time);
     }
-    public void setPowerTransfer(double power, double time){
+
+    public void setPowerTransfer(double power, double time) {
         this.powerTransfer = power;
         tm.setPower(power, time);
     }
 
-    public double getPowerIntake() { return powerIntake; }
-    public double getPowerTransfer(){
+    public double getPowerIntake() {
+        return powerIntake;
+    }
+
+    public double getPowerTransfer() {
         return powerTransfer;
     }
 

@@ -13,21 +13,28 @@ public class Shooter implements Module {
     public Blocker blocker;
     public double rpmFlywheel = 0;
 
-    public Shooter(HardwareMap hwMap, boolean isAuto){
+    public Shooter(HardwareMap hwMap, boolean isAuto) {
         flywheel = new Flywheel(hwMap);
         blocker = new Blocker(hwMap, closedPoseLeft, closedPoseRight, isAuto);
 
     }
 
-    public void setTargetRpm(double rpm){
+    public void setTargetRpm(double rpm) {
         this.rpmFlywheel = rpm;
         flywheel.setTargetRpm(rpm);
     }
+    public boolean atTarget() {
+        return flywheel.atTarget();
+    }
+    public double getRpm(){
+        return flywheel.getRpm();
+    }
 
-    public double getPowerFlywheel(){
+    public double getPowerFlywheel() {
         return flywheel.getPower();
     }
-    public void start(){
+
+    public void start() {
         blocker.start();
     }
 

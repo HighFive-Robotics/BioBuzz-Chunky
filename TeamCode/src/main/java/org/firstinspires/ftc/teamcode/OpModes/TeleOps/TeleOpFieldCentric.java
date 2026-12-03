@@ -47,18 +47,43 @@ public class TeleOpFieldCentric extends LinearOpMode {
                 robot.intake.setStates(Intake.States.FullReversed);
             }
 
-            if (gamepad1.rightBumperWasPressed()){
+            if (gamepad1.rightBumperWasPressed()) {
                 robot.setAction(Robot.Actions.Shoot);
-            } else if(gamepad1.rightBumperWasReleased()){
+            } else if (gamepad1.rightBumperWasReleased()) {
                 robot.setAction(Robot.Actions.StopShoot);
-            }
 
-            if (gamepad1.left_bumper && robot.shooter.flywheel.atTarget()) {
-                robot.shooter.blocker.setState(Blocker.States.OpenLeft);
-            } else if (gamepad1.leftBumperWasReleased()) {
-                robot.shooter.blocker.setState(Blocker.States.Closed);
+                if (gamepad1.triangleWasPressed()) {
+                    robot.intake.setStates(Intake.States.Wait);
+                }
+                if (gamepad1.leftBumperWasPressed()) {
+                    robot.intake.setStates(Intake.States.Reversed);
+                }
+                if (gamepad1.circleWasPressed()) {
+                    robot.intake.setStates(Intake.States.FullReversed);
+                }
+                if (gamepad1.right_trigger >= 0.5 && robot.shooter.flywheel.atTarget()) {
+                    robot.shooter.blocker.setState(Blocker.States.OpenRight);
+                } else if (gamepad1.rightTriggerWasReleased()) {
+                    robot.shooter.blocker.setState(Blocker.States.Closed);
+
+                }
+
+                if (gamepad1.left_bumper && robot.shooter.flywheel.atTarget()) {
+                    robot.shooter.blocker.setState(Blocker.States.OpenLeft);
+
+                } else if (gamepad1.leftBumperWasReleased()) {
+
+                } else if (gamepad1.leftTriggerWasReleased()) {
+                    robot.shooter.blocker.setState(Blocker.States.Closed);
+                }
+                if (gamepad1.crossWasPressed() && robot.shooter.flywheel.atTarget()) {
+                    robot.shooter.blocker.setState(Blocker.States.Open);
+                } else if (gamepad1.crossWasReleased()) {
+
+                    robot.shooter.blocker.setState(Blocker.States.Closed);
+                }
             }
+            robot.update();
         }
-        robot.update();
     }
 }
