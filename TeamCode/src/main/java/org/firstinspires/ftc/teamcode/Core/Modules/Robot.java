@@ -39,7 +39,11 @@ public class Robot implements Module {
     public Robot(HardwareMap hwMap, boolean isAuto, Telemetry telemetry) {
         hardwareMap = hwMap;
         this.isAuto = isAuto;
-        drive = new SpeediDrive(hwMap, new Pose(), telemetry, true, false);
+        if(isAuto){
+            drive = new SpeediDrive(hwMap, new Pose(), telemetry, false, true);
+        } else {
+            drive = new SpeediDrive(hwMap, new Pose(), telemetry, true, false);
+        }
         drive.localizer.odo.recalibrateIMU();
         shooter = new Shooter(hwMap, isAuto);
         intake = new Intake(hwMap);
@@ -53,7 +57,11 @@ public class Robot implements Module {
     public Robot(HardwareMap hwMap, Pose pose, boolean isAuto, Telemetry telemetry) {
         hardwareMap = hwMap;
         this.isAuto = isAuto;
-        drive = new SpeediDrive(hwMap, pose, telemetry, true, false);
+        if(isAuto){
+            drive = new SpeediDrive(hwMap, pose, telemetry, false, true);
+        } else {
+            drive = new SpeediDrive(hwMap, pose, telemetry, true, false);
+        }
         drive.localizer.odo.recalibrateIMU();
         shooter = new Shooter(hwMap, isAuto);
         intake = new Intake(hwMap);
