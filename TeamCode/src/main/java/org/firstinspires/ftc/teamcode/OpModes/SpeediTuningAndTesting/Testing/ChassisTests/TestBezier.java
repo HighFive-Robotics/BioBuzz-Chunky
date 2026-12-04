@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Testing.Ch
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -10,6 +11,7 @@ import org.firstinspires.ftc.teamcode.Core.Util.Algorithm.SplineGenerator.CubicB
 import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
 import org.firstinspires.ftc.teamcode.Core.Util.Math.Vector;
 
+@Disabled
 @TeleOp
 public class TestBezier extends LinearOpMode {
     @Override

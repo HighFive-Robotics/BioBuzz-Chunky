@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Testing.Ch
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -11,6 +12,8 @@ import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
 
 import java.util.LinkedList;
 import java.util.Queue;
+
+@Disabled
 
 @TeleOp
 public class QueuePoseTest extends LinearOpMode {

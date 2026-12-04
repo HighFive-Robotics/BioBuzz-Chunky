@@ -3,12 +3,14 @@ package org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Tuning;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Core.Modules.DriveModule.Follower.SpeediDrive;
 
 @Config
+@Disabled
 @TeleOp
 public class SWITCH_FROM_STATIC_TO_KINETIC_FRICTIONTuner extends LinearOpMode {
     public static double movingVelocityThreshold = 15;//cm/s at which the robot counts as moving

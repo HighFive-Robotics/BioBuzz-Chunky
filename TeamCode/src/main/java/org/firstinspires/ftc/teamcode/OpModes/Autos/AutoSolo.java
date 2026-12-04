@@ -46,11 +46,13 @@ public class AutoSolo extends LinearOpMode {
                             state++;
                         break;
                     case 3:
-                        if (robot.lastAction == Robot.Actions.StopShootAuto || timer.milliseconds() >= 10000)
+                        if (robot.lastAction == Robot.Actions.StopShootAuto || timer.milliseconds() >= 10000){
+                            timer.reset();
                             state++;
+                        }
                         break;
                     case 4:
-                        if (robot.drive.isDone()) {
+                        if (robot.drive.isDone() && timer.milliseconds() >= 200) {
                             robot.drive.setTargetPose(new Pose(-50, -100, DistanceUnit.CM, 0, AngleUnit.DEGREES), true);
                             forwardMultiplier = 4.5;
                             state++;

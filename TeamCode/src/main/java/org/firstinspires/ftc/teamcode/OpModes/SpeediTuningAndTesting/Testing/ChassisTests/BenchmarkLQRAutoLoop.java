@@ -4,6 +4,7 @@ import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 
 import org.firstinspires.ftc.teamcode.OpModes.SpeediTuningAndTesting.Tuning.LQRGainCalculator;
@@ -23,6 +24,7 @@ import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.LQRSpline
 
 /** Moving drive-only baseline: same unpaced drive.update() used by autonomous, no simulated load. */
 @Config
+@Disabled
 @Autonomous(name = "Benchmark LQR Auto Loop")
 public class BenchmarkLQRAutoLoop extends LinearOpMode {
     public static double warmupSeconds = .5;

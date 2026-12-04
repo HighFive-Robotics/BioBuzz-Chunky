@@ -6,6 +6,7 @@ import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.Localizer
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -32,6 +33,7 @@ import org.firstinspires.ftc.teamcode.Core.Util.Math.Vector;
  * increase the Y ticks (Pinpoint convention), otherwise the signs come out flipped.
  */
 @Config
+@Disabled
 @TeleOp(name = "Odometry Pod Offsets Tuner")
 public class OdometryPodOffsetsTuner extends LinearOpMode {
     public static boolean autoSpin = true;//set false to rotate the robot by hand

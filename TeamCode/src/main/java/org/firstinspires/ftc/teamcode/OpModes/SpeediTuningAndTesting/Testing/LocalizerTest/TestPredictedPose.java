@@ -5,6 +5,7 @@ import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.GoToPoint
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -24,6 +25,7 @@ import org.firstinspires.ftc.teamcode.Core.Util.Math.Pose;
  * Tune forwardDeceleration with forward releases and lateralDeceleration with sideways releases.
  */
 @Config
+@Disabled
 @TeleOp(name = "Test Predicted Pose")
 public class TestPredictedPose extends LinearOpMode {
     public static double minVelocityForTest = 30;//cm/s, releases below this speed are ignored
