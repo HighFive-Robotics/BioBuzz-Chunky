@@ -20,7 +20,6 @@ public class TeleOpFieldCentric extends LinearOpMode {
         robot = new Robot(hardwareMap, false, telemetry);
         waitForStart();
         robot.start();
-        robot.shooter.setTargetRpm(targetRPM);
         while (opModeIsActive()) {
             if (gamepad1.psWasPressed()) {
                 robot.drive.resetPosition(new Pose());

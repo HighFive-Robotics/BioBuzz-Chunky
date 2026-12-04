@@ -102,6 +102,7 @@ public class Robot implements Module {
 
     public void start() {
         shooter.start();
+        intake.setStates(Intake.States.Collect);
     }
 
     @Override

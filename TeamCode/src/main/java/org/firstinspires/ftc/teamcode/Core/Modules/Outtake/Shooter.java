@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.Core.Modules.Outtake;
 
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.BlockerConstants.closedPoseLeft;
 import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.BlockerConstants.closedPoseRight;
+import static org.firstinspires.ftc.teamcode.Core.Util.Utils.Constants.OuttakeConstants.FlywheelConstants.targetRPM;
 
 import com.qualcomm.robotcore.hardware.HardwareMap;
 
@@ -36,6 +37,7 @@ public class Shooter implements Module {
 
     public void start() {
         blocker.start();
+        flywheel.setTargetRpm(targetRPM);
     }
 
 
