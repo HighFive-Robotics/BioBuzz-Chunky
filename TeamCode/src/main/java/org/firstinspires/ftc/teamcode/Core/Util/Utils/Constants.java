@@ -379,7 +379,7 @@ public class Constants {
             public static double kI = 0.0;
             public static double kD = 0.0;
             public static double maxAccelerationRpmS = 3822;
-            public static double tolerance = 40;
+            public static double tolerance = 45;
             public static double targetRPM = 3215;
             public static double closedTargetRPM = 0;
 

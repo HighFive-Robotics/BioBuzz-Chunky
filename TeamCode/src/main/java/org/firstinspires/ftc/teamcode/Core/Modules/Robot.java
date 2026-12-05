@@ -134,7 +134,7 @@ public class Robot implements Module {
                 case 4:
                     if (hasShot()) {
                         shooter.blocker.setState(Blocker.States.CloseLeft);
-                        shootStateRight = 0;
+                        shootStateRight = 1;
                     }
                     break;
             }
@@ -194,6 +194,11 @@ public class Robot implements Module {
                     break;
                 case 4:
                     if (hasShot()) {
+                        timerShoot.reset();
+                        shootStateAuto = 5;
+                    }
+                case 5:
+                    if (timerShoot.milliseconds() >= 750) {
                         shooter.blocker.setState(Blocker.States.CloseLeft);
                         setAction(Actions.StopShootAuto);
                     }

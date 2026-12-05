@@ -63,6 +63,10 @@ public class TeleOpFieldCentric extends LinearOpMode {
                 robot.setAction(Robot.Actions.StopShootLeft);
             }
 
+            telemetry.addData("target:", robot.shooter.flywheel.getTargetRpm());
+            telemetry.addData("velo:", robot.shooter.flywheel.getRpm());
+            telemetry.addData("atTarget:", robot.shooter.flywheel.atTarget());
+            telemetry.update();
             robot.update();
         }
     }
